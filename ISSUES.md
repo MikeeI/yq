@@ -13,8 +13,8 @@ Next finding ID: ISSUE-2026-005
 - The close type-switches in `readDocuments` and `streamEvaluator.EvaluateFiles` therefore never match these readers.
 - A local `strace` reproduction observed both input files remain open until process exit; upstream impact is not measured.
 
-Status: Hold — upstream duplicate research is incomplete.
-Location: Not published.
+Status: Published as an open GitHub issue.
+Location: [mikefarah/yq#2796](https://github.com/mikefarah/yq/issues/2796)
 
 ## Output Issues
 
