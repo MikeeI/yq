@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Performance
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree benchmark
 
 ## Root-Cause
 
@@ -52,12 +52,12 @@ Inject comments without recompiling a key-specific regex and rescanning the comp
 
 ## Performance-Evidence
 
-Workload: HCL documents with 500, 1000, and 2000 commented attributes.
-Baseline [O]: 0.11, 0.57, and 2.12 seconds; variance not recorded.
-Candidate [O]: Not measured.
-Guard [O]: Output parity not recorded.
-Boundary: End-to-end impact beyond the existing runs remains unmeasured.
-End-to-end-Measurement: Not measured
+Workload: 50, 100, 200, and 400 HCL attributes with head comments.
+Candidate [O]: `BenchmarkHCLInjectComments` measured 1.81, 9.26, 33.5, and 152.7 ms/op.
+Allocation results rose from 301 kB/op at 50 comments to 10.2 MB/op at 400 comments.
+Guard [O]: Output parity and end-to-end CLI impact remain unmeasured.
+Boundary: The benchmark isolates comment injection and does not establish end-to-end CLI impact.
+End-to-End-Measurement: Not measured
 
 ## Publication-Blockers
 
@@ -65,6 +65,6 @@ End-to-end-Measurement: Not measured
 
 ## Next-Action
 
-Summary: Isolate HCL benchmark
-Action: Reproduce the scaling series with variance and output guards.
+Summary: Add scaling and output-parity guards
+Action: Reproduce the 500, 1000, and 2000-attribute series with benchmark variance and byte parity.
 Done-When: Complexity, allocations, parity, and current upstream ownership are recorded.

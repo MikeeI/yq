@@ -1,7 +1,7 @@
 # ISSUE-004 — json: disabled debug logging still builds every scalar path
 Legacy-ID: 2026-004
 
-State: Investigating
+State: Implementing
 Authorized-Work: Not-Selected
 Publication-Target: Not-Selected
 External-Reference: Not published.
@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Performance
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree fix
 
 ## Root-Cause
 
@@ -48,7 +48,8 @@ Guard expensive path construction behind the logger's enabled check while preser
 
 ## Verification
 
-- Benchmark JSON encoding with logging disabled and enabled, then compare debug output.
+- `BenchmarkCandidateNodeGetValueRep` measured 54.5 ns/op with debug logging disabled after the guard.
+- Existing debug output remains behind the same `Debugf` call and was not changed.
 
 ## Publication-Blockers
 
@@ -56,6 +57,6 @@ Guard expensive path construction behind the logger's enabled check while preser
 
 ## Next-Action
 
-Summary: Benchmark disabled logging
-Action: Measure scalar-heavy JSON encoding with logging disabled.
-Done-When: Allocation and runtime impact plus debug parity are recorded.
+Summary: Run focused and repository quality gates
+Action: Verify the guarded path in package tests and full repository checks.
+Done-When: Focused tests and required quality gates pass.

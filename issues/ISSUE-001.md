@@ -1,7 +1,7 @@
 # ISSUE-001 — evaluator: opened input files are not closed
 Legacy-ID: 2026-001
 
-State: Investigating
+State: Implementing
 Authorized-Work: Not-Selected
 Publication-Target: Not-Selected
 External-Reference: https://github.com/mikefarah/yq/issues/2796
@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Reliability
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; upstream fix: `cb7b7074`; working-tree equivalent
 
 ## Root-Cause
 
@@ -30,11 +30,12 @@ Impact [O]: A local `strace` reproduction observed input files remaining open un
 ## Prior-Art
 
 Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-22.
-Gaps: Complete current upstream prior-art review remains to be recorded.
+Gaps: A current upstream duplicate review remains incomplete for the fork-specific backport status.
 
 - https://github.com/mikefarah/yq/issues/2796 — Related; same reported lifecycle problem.
+- https://github.com/mikefarah/yq/pull/2808 — Merged upstream cleanup fix with FD regression tests.
 
-Contribution fit: https://github.com/mikefarah/yq/issues/2796 — existing upstream issue owns the reported root cause.
+Contribution fit: The upstream issue owns the root cause; the fork still needs the merged fix.
 
 ## Proposed-Change
 
@@ -48,14 +49,16 @@ Return or otherwise retain explicit file ownership until evaluation completes, t
 
 ## Verification
 
-- Re-run the existing `strace` reproduction and a multi-file stress case after a scoped fix.
+- The stream evaluator closes each input-file callback after success and decode failure.
+- The all-at-once evaluator closes each input-file callback before retaining decoded documents.
+- GC-disabled FD regressions cover repeated files and decode errors.
 
 ## Publication-Blockers
 
-- Current upstream implementation and duplicate status require focused revalidation.
+- The fork remains affected until the cleanup fix is backported and verified.
 
 ## Next-Action
 
-Summary: Revalidate file lifecycle
-Action: Reproduce and inspect current upstream ownership and close paths.
-Done-When: Reproduction, current source anchors, and duplicate status are recorded.
+Summary: Run repository lifecycle gates
+Action: Verify output parity, stdin ownership, and full repository quality checks.
+Done-When: Input descriptors remain stable and stdin remains caller-owned.

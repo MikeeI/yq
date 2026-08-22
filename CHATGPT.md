@@ -685,3 +685,36 @@ Issue #717⁠￼ berichtete für Version 4.5.0 ungefähr 11 Sekunden für 76 get
 Empfehlung: Die Baseline sollte nicht unverändert weiterentwickelt werden. Zuerst sind die bereits gemergten Upstream-Fixes für normale Eingabedateien und writeString zu übernehmen. Unmittelbar danach sollten die zwei weiterhin offenen, quellcodebelegten Ressourcenfehler behoben werden: fehlendes Schließen von Split-Ausgabedateien und fehlendes Schließen in loadWithDecoder. Diese Änderungen besitzen den höchsten Nutzen, die stärkste Evidenz und ein begrenztes semantisches Risiko. Als nächstes Performance-Projekt ist die Farbausgabe zu behandeln; sie ist der stärkste noch offene CPU-/Latenzbefund mit vorhandenen realen Messungen. Parallel sollte eine kleine Skalierungs-Benchmark-Suite für TOML, Properties, HCL und XML eingerichtet werden, bevor deren Builder- und Encoderpfade umgebaut werden.
 
 Nächster Schritt: Ich würde als Erstes zwei GC-unabhängige FD-Regressionstests am exakten Baseline-Commit anlegen: einen für 300 Split-Ergebnisse unter niedrigem RLIMIT_NOFILE und einen für 100 Aufrufe von .[] | load(.). Danach würde ich die Ownership-Grenzen in printer_writer.go und operator_load.go korrigieren und dieselben Tests gegen Baseline, Patch und aktuellen Upstream ausführen. Dieser Schritt liefert zugleich einen unmittelbar nutzbaren Fix, bestätigt die beiden kritischsten noch offenen Befunde reproduzierbar und schafft das Testmuster für weitere Ressourcen-Lifecycle-Probleme.
+
+## 9. Abgleich und aktueller Status
+
+Dieser Bericht bleibt die historische Analyse der Baseline `f6f75daf`.
+Der Fork steht inzwischen auf `3d42f04` und enthält die dokumentarische Ledger-Migration.
+Die Quelländerungen dieser Untersuchung waren am Ausgangspunkt noch nicht in `HEAD` enthalten.
+
+Die drei getrennten Datei-Ownership-Befunde und der Front-Matter-Befund wurden umgesetzt.
+
+- Eingabedateien erhalten einen expliziten Cleanup-Callback für Stream- und All-at-once-Auswertung.
+- Split-Ausgaben besitzen einen internen Close-Pfad nach Flush.
+- Split-Ausgaben melden Appendix-Nutzung ohne Resultat als Fehler.
+- `loadWithDecoder` schließt die lokal geöffnete Datei auch bei Decoderfehlern.
+- Front Matter besitzt die Originaldatei und temporäre Datei bis zum zentralen Cleanup.
+- `--front-matter=process` mit `--split-exp` wird als nicht unterstützte Kombination abgelehnt.
+- `writeString` nutzt `io.WriteString`, und die deaktivierte Pfadprotokollierung baut keinen Pfad mehr vorab.
+
+Für Eingabe-, Split-, Loader- und Front-Matter-Lifecycle existieren GC-unabhängige FD-Regressionen.
+Die fokussierte Benchmark-Suite misst Farbe, HCL-Kommentare, TOML, Properties, XML, Node-Kopien sowie Pick/Omit.
+Die gemessenen TOML-, Properties-, XML- und Farbpfade sind jetzt als ISSUE-021 bis ISSUE-024 ledgerisiert.
+Die erste Messung bestätigt hohe isolierte Kosten bei HCL-Kommentaren, TOML und Properties.
+Diese Messung beweist noch keinen End-to-end-Gewinn und rechtfertigt deshalb keine riskante Decoder-Neuschreibung.
+
+Die übrigen Kandidaten bleiben nach Evidenz getrennt.
+
+- HCL-Kommentare, Node-Kopien und Pick/Omit besitzen Messpunkte, benötigen aber noch Paritäts- und Größenreihen.
+- Sortierung, SELF-Auswertung, YAML-Retention, Interpolation, Regex und Context-Kopien bleiben ungeklärt.
+- CSV-Materialisierung, große Einzeldokumente und globale Indexierung sind Architekturthemen ohne neuen Ledger-Eintrag.
+- Der ehemalige Dokumentseparator-Mikrokandidat bleibt archiviert, weil kein materieller End-to-end-Effekt belegt ist.
+
+Es wurden keine externen Issues, Pull Requests oder Kommentare veröffentlicht.
+Vor einer Veröffentlichung sind exakter Entwurf, Ziel und die vorgeschriebene Agentenoffenlegung separat zu genehmigen.
+Als nächster Abschluss gelten fokussierte Tests, Repository-Qualitätsgates, Fork-Commit und ein sauberer Upstream-Diff.

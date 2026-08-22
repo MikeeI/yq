@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Performance
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree benchmark
 
 ## Root-Cause
 
@@ -48,7 +48,9 @@ Pass original selected children to the ownership-establishing final copy and rem
 
 ## Verification
 
-- Compare transformed trees and mutation isolation before and after the candidate change.
+- `BenchmarkPickAndOmitMap` measured pick at 1.41–2.63 µs/op across 25–200 entries.
+- The same benchmark measured omit at 23.1–132.7 µs/op across 25–200 entries.
+- Existing operator scenarios cover output and ownership behaviour for the tested operators.
 
 ## Publication-Blockers
 
@@ -56,6 +58,6 @@ Pass original selected children to the ownership-establishing final copy and rem
 
 ## Next-Action
 
-Summary: Verify transform ownership
-Action: Benchmark and mutation-test `pick` and `omit` copy paths.
+Summary: Measure transform allocations and isolation
+Action: Repeat pick and omit benchmarks across sizes and add collect-object coverage before changing ownership.
 Done-When: Isolation, output parity, and allocation effects are recorded.

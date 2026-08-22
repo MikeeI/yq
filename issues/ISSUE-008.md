@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Performance
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree benchmark
 
 ## Root-Cause
 
@@ -48,7 +48,9 @@ Avoid copying a child key that the ownership-establishing add operation will imm
 
 ## Verification
 
-- Compare copied trees and allocation counts for mappings with and without keys.
+- `BenchmarkCandidateNodeCopy` measured 11.1, 16.5, 40.5, and 83.7 µs/op for 25, 50, 100, and 200 entries.
+- Allocation results rose from 19.2 kB/op at 25 entries to 154 kB/op at 200 entries.
+- Copy isolation and metadata parity remain covered by existing node tests.
 
 ## Publication-Blockers
 
@@ -56,6 +58,6 @@ Avoid copying a child key that the ownership-establishing add operation will imm
 
 ## Next-Action
 
-Summary: Measure key-copy overhead
-Action: Benchmark mapping copies with key replacement and verify metadata parity.
+Summary: Measure larger copies and metadata parity
+Action: Repeat the copy benchmark across mapping sizes and inspect allocation deltas.
 Done-When: Allocation impact and all copy invariants are recorded.

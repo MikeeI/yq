@@ -1,7 +1,7 @@
 # ISSUE-005 — output: split files are flushed but never closed
 Legacy-ID: 2026-005
 
-State: Investigating
+State: Implementing
 Authorized-Work: Not-Selected
 Publication-Target: Not-Selected
 External-Reference: Not published.
@@ -10,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Reliability
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree fix
 
 ## Root-Cause
 
@@ -30,11 +30,11 @@ Impact [O]: A local reproduction with 300 results and `ulimit -n 128` failed wit
 ## Prior-Art
 
 Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-22.
-Gaps: Current upstream duplicate review remains.
+Gaps: No matching current upstream fix or duplicate was found in the reviewed sources.
 
 - Not published. — Distinct candidate; no external location.
 
-Contribution fit: New issue after current upstream search and lifecycle review.
+Contribution fit: New issue after current upstream source and lifecycle review.
 
 ## Proposed-Change
 
@@ -48,14 +48,16 @@ Make split-output ownership explicit and close each file after its buffered writ
 
 ## Verification
 
-- Re-run the 300-result `ulimit -n 128` reproduction and verify output files byte-for-byte.
+- Split output flushes and closes each owned file through the internal writer lifecycle helper.
+- GC-disabled repeated split output keeps descriptor counts stable and preserves file bytes.
+- Appendix output with split writers now returns an explicit unsupported-operation error.
 
 ## Publication-Blockers
 
-- Current upstream source and duplicate status require verification.
+- A current upstream reproduction and exact output-parity evidence remain required before publication.
 
 ## Next-Action
 
-Summary: Revalidate split closure
-Action: Inspect current split-writer lifecycle and reproduce descriptor exhaustion.
-Done-When: Current anchors, resource counts, and output parity are recorded.
+Summary: Run repository split-output gates
+Action: Reproduce the low-limit case and verify output parity through the full quality checks.
+Done-When: Descriptor counts stay stable and split output remains byte-identical.
