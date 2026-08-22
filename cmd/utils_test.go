@@ -1458,3 +1458,19 @@ func TestConfigureUnwrapScalar(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateCommandFlagsRejectsFrontMatterProcessWithSplit(t *testing.T) {
+	originalFrontMatter := frontMatter
+	originalSplitFileExp := splitFileExp
+	t.Cleanup(func() {
+		frontMatter = originalFrontMatter
+		splitFileExp = originalSplitFileExp
+	})
+
+	frontMatter = "process"
+	splitFileExp = ".name"
+	err := validateCommandFlags([]string{"input.yml"})
+	if err == nil || !strings.Contains(err.Error(), "--front-matter=process cannot be used with --split-exp") {
+		t.Fatalf("validateCommandFlags() error = %v", err)
+	}
+}

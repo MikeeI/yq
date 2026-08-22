@@ -103,6 +103,7 @@ func evaluateAll(cmd *cobra.Command, args []string) (cmdError error) {
 	if frontMatter != "" {
 		originalFilename := args[0]
 		frontMatterHandler := yqlib.NewFrontMatterHandler(args[0])
+		defer frontMatterHandler.CleanUp()
 		err = frontMatterHandler.Split()
 		if err != nil {
 			return err
@@ -112,11 +113,8 @@ func evaluateAll(cmd *cobra.Command, args []string) (cmdError error) {
 		defer yqlib.ClearFilenameAliases()
 
 		if frontMatter == "process" {
-			reader := frontMatterHandler.GetContentReader()
-			printer.SetAppendix(reader)
-			defer yqlib.SafelyCloseReader(reader)
+			printer.SetAppendix(frontMatterHandler.GetContentReader())
 		}
-		defer frontMatterHandler.CleanUp()
 	}
 
 	allAtOnceEvaluator := yqlib.NewAllAtOnceEvaluator()

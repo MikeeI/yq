@@ -33,10 +33,12 @@ type frontMatterHandlerImpl struct {
 	originalFilename        string
 	yamlFrontMatterFilename string
 	contentReader           io.Reader
+	contentClose            func()
+	yamlTempFile            *os.File
 }
 
 func NewFrontMatterHandler(originalFilename string) frontMatterHandler {
-	return &frontMatterHandlerImpl{originalFilename, "", nil}
+	return &frontMatterHandlerImpl{originalFilename: originalFilename}
 }
 
 func (f *frontMatterHandlerImpl) GetYamlFrontMatterFilename() string {
@@ -48,62 +50,77 @@ func (f *frontMatterHandlerImpl) GetContentReader() io.Reader {
 }
 
 func (f *frontMatterHandlerImpl) CleanUp() {
-	tryRemoveTempFile(f.yamlFrontMatterFilename)
+	if f.contentClose != nil {
+		f.contentClose()
+		f.contentClose = nil
+	}
+	if f.yamlTempFile != nil {
+		safelyCloseFile(f.yamlTempFile)
+		f.yamlTempFile = nil
+	}
+	if f.yamlFrontMatterFilename != "" {
+		tryRemoveTempFile(f.yamlFrontMatterFilename)
+		f.yamlFrontMatterFilename = ""
+	}
+	f.contentReader = nil
 }
 
 // Splits the given file by yaml front matter
 // yaml content will be saved to first temporary file
 // remaining content will be saved to second temporary file
-func (f *frontMatterHandlerImpl) Split() error {
+func (f *frontMatterHandlerImpl) Split() (err error) {
+	f.CleanUp()
+	defer func() {
+		if err != nil {
+			f.CleanUp()
+		}
+	}()
+
 	var reader *bufio.Reader
-	var err error
 	if f.originalFilename == "-" {
 		reader = bufio.NewReader(stripUTF8BOM(os.Stdin))
+		f.contentClose = func() {}
 	} else {
-		file, err := os.Open(f.originalFilename) // #nosec
-		if err != nil {
-			return err
+		file, openErr := os.Open(f.originalFilename) // #nosec
+		if openErr != nil {
+			return openErr
 		}
 		reader = bufio.NewReader(stripUTF8BOM(file))
+		f.contentClose = func() { safelyCloseFile(file) }
 	}
 	f.contentReader = reader
 
-	yamlTempFile, err := createTempFile()
-	if err != nil {
-		return err
+	yamlTempFile, createErr := createTempFile()
+	if createErr != nil {
+		return createErr
 	}
+	f.yamlTempFile = yamlTempFile
 	f.yamlFrontMatterFilename = yamlTempFile.Name()
 	log.Debugf("yamlTempFile: %v", yamlTempFile.Name())
 
 	lineCount := 0
-
 	for {
-		peekBytes, err := reader.Peek(3)
-		if errors.Is(err, io.EOF) {
-			// we've finished reading the yaml content..I guess
+		peekBytes, peekErr := reader.Peek(3)
+		if errors.Is(peekErr, io.EOF) {
 			break
-		} else if err != nil {
-			return err
+		} else if peekErr != nil {
+			return peekErr
 		}
 		if lineCount > 0 && string(peekBytes) == "---" {
-			// we've finished reading the yaml content..
 			break
 		}
-		line, errReading := reader.ReadString('\n')
-		lineCount = lineCount + 1
-		if errReading != nil && !errors.Is(errReading, io.EOF) {
-			return errReading
+		line, readErr := reader.ReadString('\n')
+		lineCount++
+		if readErr != nil && !errors.Is(readErr, io.EOF) {
+			return readErr
 		}
 
-		_, errWriting := yamlTempFile.WriteString(line)
-
-		if errWriting != nil {
-			return errWriting
+		if _, writeErr := yamlTempFile.WriteString(line); writeErr != nil {
+			return writeErr
 		}
 	}
 
 	safelyCloseFile(yamlTempFile)
-
+	f.yamlTempFile = nil
 	return nil
-
 }

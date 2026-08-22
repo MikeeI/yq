@@ -3,6 +3,8 @@ package yqlib
 import (
 	"io"
 	"os"
+	"path/filepath"
+	"runtime/debug"
 	"testing"
 
 	"github.com/mikefarah/yq/v4/test"
@@ -242,6 +244,29 @@ yaml: doc
 	test.AssertResult(t, expectedContent, string(contentBytes))
 
 	fmHandler.CleanUp()
+}
+
+func TestFrontMatterHandlerClosesContentFile(t *testing.T) {
+	previousGCPercent := debug.SetGCPercent(-1)
+	t.Cleanup(func() { debug.SetGCPercent(previousGCPercent) })
+
+	filename := filepath.Join(t.TempDir(), "document.md")
+	if err := os.WriteFile(filename, []byte("---\nname: test\n---\ncontent\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+
+	before := countOpenFileDescriptors()
+	for range 40 {
+		handler := NewFrontMatterHandler(filename)
+		if err := handler.Split(); err != nil {
+			t.Fatal(err)
+		}
+		handler.CleanUp()
+	}
+	after := countOpenFileDescriptors()
+	if after > before {
+		t.Fatalf("front matter handler leaked file descriptors: before=%d after=%d", before, after)
+	}
 }
 
 func TestFrontMatterSplitWithArray(t *testing.T) {

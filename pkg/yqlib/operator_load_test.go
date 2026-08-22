@@ -1,6 +1,10 @@
 package yqlib
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime/debug"
 	"testing"
 )
 
@@ -179,4 +183,35 @@ func TestLoadOperatorSecurityDisabledScenarios(t *testing.T) {
 		testScenario(t, &tt)
 	}
 	appendOperatorDocumentScenario(t, "load", loadOperatorSecurityDisabledScenarios)
+}
+
+func TestLoadWithDecoderClosesFiles(t *testing.T) {
+	InitExpressionParser()
+
+	filenames := make([]string, 40)
+	dir := t.TempDir()
+	for i := range filenames {
+		filename := filepath.Join(dir, fmt.Sprintf("input-%d.yml", i))
+		if err := os.WriteFile(filename, []byte("value: test\n"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		filenames[i] = filename
+	}
+
+	previousGCPercent := debug.SetGCPercent(-1)
+	t.Cleanup(func() { debug.SetGCPercent(previousGCPercent) })
+	before := countOpenFileDescriptors()
+	for _, filename := range filenames {
+		node, err := loadWithDecoder(filename, NewYamlDecoder(ConfiguredYamlPreferences))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if node.Kind != MappingNode {
+			t.Fatalf("got node kind %v, want mapping", node.Kind)
+		}
+	}
+	after := countOpenFileDescriptors()
+	if after > before {
+		t.Fatalf("open file descriptors grew from %d to %d", before, after)
+	}
 }
