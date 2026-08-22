@@ -1,7 +1,13 @@
 # Issue Publication Status
 
-This file is the sole source of truth for every finding's ID, lifecycle status, and published location.
-Read and update status here instead of inferring it from chat history or earlier search output.
+This file is the compact finding overview and allocator for the personal fork.
+
+- Official upstream: https://github.com/mikefarah/yq
+- Personal fork: https://github.com/MikeeI/yq
+- Current personal branch: `master`
+- Upstream-ready source changes MUST exclude this fork-only ledger.
+
+`FORMAT.md` owns research, lifecycle, contribution authorization, drafting, disclosure, approval, and publication rules. This legacy ledger remains authoritative until an explicit migration creates complete `issues/ISSUE-NNN.md` records.
 
 Next finding ID: ISSUE-2026-020
 
