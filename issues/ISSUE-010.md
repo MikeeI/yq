@@ -1,4 +1,5 @@
-# ISSUE-2026-010 — collect_object: aggregate is copied before multiply copies it again
+# ISSUE-010 — collect_object: aggregate is copied before multiply copies it again
+Legacy-ID: 2026-010
 
 State: Investigating
 Authorized-Work: Not-Selected

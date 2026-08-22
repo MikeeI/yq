@@ -1,4 +1,5 @@
-# ISSUE-2026-004 — json: disabled debug logging still builds every scalar path
+# ISSUE-004 — json: disabled debug logging still builds every scalar path
+Legacy-ID: 2026-004
 
 State: Investigating
 Authorized-Work: Not-Selected

@@ -1,4 +1,5 @@
-# ISSUE-2026-009 — transforms: selected subtrees are deep-copied twice
+# ISSUE-009 — transforms: selected subtrees are deep-copied twice
+Legacy-ID: 2026-009
 
 State: Investigating
 Authorized-Work: Not-Selected

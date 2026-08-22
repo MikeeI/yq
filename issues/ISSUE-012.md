@@ -1,4 +1,5 @@
-# ISSUE-2026-012 — sort: comparator repeatedly parses stable scalar operands
+# ISSUE-012 — sort: comparator repeatedly parses stable scalar operands
+Legacy-ID: 2026-012
 
 State: Investigating
 Authorized-Work: Not-Selected

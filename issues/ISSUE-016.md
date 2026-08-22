@@ -1,4 +1,5 @@
-# ISSUE-2026-016 — map operators: repeated scalar-key scans may justify local indexes
+# ISSUE-016 — map operators: repeated scalar-key scans may justify local indexes
+Legacy-ID: 2026-016
 
 State: Investigating
 Authorized-Work: Not-Selected

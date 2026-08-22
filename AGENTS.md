@@ -36,7 +36,7 @@ Never publish a GitHub action without this disclosure.
 - Every entry MUST contain a title, exactly three evidence-summary bullets, one status, and one location.
 - Use `Location: Not published.` when no external report exists.
 - `FORMAT.md` is authoritative for research, drafting, disclosure, approval, publication, and duplicate prevention.
-- Keep findings in the current ledger schema until an explicit, complete migration creates authoritative `issues/ISSUE-NNN.md` records.
+- Keep each finding in an authoritative `issues/ISSUE-NNN.md` record and preserve former identifiers in `Legacy-ID`.
 
 ---
 

@@ -1,4 +1,5 @@
-# ISSUE-2026-011 — comments: leading-content extraction rebuilds helpers per node
+# ISSUE-011 — comments: leading-content extraction rebuilds helpers per node
+Legacy-ID: 2026-011
 
 State: Investigating
 Authorized-Work: Not-Selected

@@ -4,7 +4,8 @@
 
 This file is the single source of truth for research, finding lifecycle, contribution authorization, drafting, disclosure, approval, and publication of findings from this personal fork.
 
-`ISSUES.md` owns the current compact finding overview, permanent IDs, lifecycle status, and published locations. Until an explicit migration creates complete `issues/ISSUE-NNN.md` records, the existing `ISSUE-YYYY-NNN` IDs remain permanent and authoritative.
+`ISSUES.md` owns the compact finding overview, `Next finding ID`, lifecycle projection, and published locations.
+Each `issues/ISSUE-NNN.md` record owns one root cause and preserves any former identifier in `Legacy-ID`.
 
 - Official upstream: https://github.com/mikefarah/yq
 - Personal fork: https://github.com/MikeeI/yq
@@ -37,36 +38,32 @@ This wording identifies the authoring boundary without incorrectly naming a tool
 
 ## Finding IDs and Duplicate Prevention
 
-- Every ledger entry has one permanent ID in the form `ISSUE-YYYY-NNN`.
-- `YYYY` is the UTC year first recorded; `NNN` is that year's sequence with at least three digits.
-- `Next finding ID: ISSUE-YYYY-NNN` is the only allocator and MUST name the next unused ID.
-- Immediately before adding a finding, re-read the full ledger from one current snapshot.
-- Search titles, summaries, symbols, and locations for the same symptom and root cause.
+- Every ledger entry has one permanent ID in the form `ISSUE-NNN`.
+- `Next finding ID: ISSUE-NNN` is the only allocator and MUST name the next unused ID.
+- Immediately before adding a finding, re-read the full ledger and every relevant issue record.
+- Search titles, summaries, symbols, locations, and archived records for the same root cause.
 - Update the existing entry when one root cause already exists; never allocate a duplicate.
-- Assign the allocator value when a new root cause first enters Hold or Drafted status.
-- Increment the allocator in the same edit.
-- Never reuse, renumber, or scope IDs by package, format, operator, status, or session.
-- IDs persist through Hold, Drafted, Published, Closed, and Duplicate states.
-- External issue or pull request numbers belong in `Location` and never replace the permanent ID.
-- At the first finding of a UTC year, start `ISSUE-YYYY-001` and leave older IDs unchanged.
-- Entry headings use `### ISSUE-YYYY-NNN — <area>: <specific title>`.
-- Every entry contains exactly three evidence-summary bullets, one `Status`, and one `Location`.
-- Use `Location: Not published.` until an external location exists.
+- Increment the allocator in the same edit that creates the new record.
+- Never reuse, renumber, or scope IDs by package, format, status, or session.
+- IDs persist through every lifecycle state.
+- Preserve former identifiers in the record's `Legacy-ID` field during migrations.
+- External issue or pull request numbers belong in `External-Reference` and never replace the permanent ID.
+- Entry headings use `# ISSUE-NNN — <area>: <specific title>`.
+- Every record contains exactly three evidence-summary bullets in its `Evidence` section.
+- Use `External-Reference: Not published.` until an external location exists.
 
 ## Lifecycle Status
 
-Use one of these statuses:
+Use one of these states:
 
-- `Hold` when currentness, reachability, reproduction, impact, or duplicate research is incomplete.
-- `Drafted` when required research is complete and an exact unpublished draft exists.
-- `Published` when the issue or comment is open at the recorded location.
-- `Closed` when the external report is closed and no further action is expected.
-- `Completed` when the reported change has been released or merged.
-- `Duplicate` when an existing upstream report owns the same root cause.
+- `Investigating` when currentness, prior art, reachability, impact, authorization, target, or correction cost is incomplete.
+- `Draft-Ready` when the exact target and complete unpublished draft are ready, but publication is not approved.
+- `Implementing` when Pull-Request-Implementation is authorized and source work is in progress.
+- `PR-Ready` when the authorized implementation and focused verification are complete and the pull request draft is ready.
+- `Submitted` when an external issue, comment, review, or pull request URL is recorded.
+- `Archived` when no current action remains and an archive reason is recorded.
 
-Add a concise reason after Hold, Closed, or Duplicate when the status alone is insufficient.
-
-## Required Research
+Keep the state and the issue record synchronized with `ISSUES.md`.
 
 Before drafting anything:
 
@@ -326,7 +323,7 @@ Move independent findings to their own ledger entries and report them only after
 When proposing a report to the user, use this stable order:
 
 ```text
-id: ISSUE-YYYY-NNN
+id: ISSUE-NNN
 target: <new issue | issue #N | PR #N>
 action: <open issue | comment | hold>
 reason: <one sentence>

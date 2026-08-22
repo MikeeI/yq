@@ -1,4 +1,5 @@
-# ISSUE-2026-001 — evaluator: opened input files are not closed
+# ISSUE-001 — evaluator: opened input files are not closed
+Legacy-ID: 2026-001
 
 State: Investigating
 Authorized-Work: Not-Selected

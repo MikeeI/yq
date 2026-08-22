@@ -1,4 +1,5 @@
-# ISSUE-2026-003 — printer: document-separator regex is compiled for every result
+# ISSUE-003 — printer: document-separator regex is compiled for every result
+Legacy-ID: 2026-003
 
 State: Archived
 Authorized-Work: Not-Selected
@@ -55,13 +56,13 @@ None while material impact remains unmeasured.
 
 ## Next-Action
 
-Summary: Keep dismissed
-Action: Do not pursue without new benchmark evidence.
-Done-When: New evidence either establishes material impact or confirms dismissal.
+Summary: —
+Action: None.
+Done-When: None.
 
 ## Archive
 
 Archive-Reason: Not-Worth-Pursuing
-Detail: Source-proven micro-optimisation without measured material impact.
+Detail: None.
 Evidence: Internal ledger status.
 Checked: 2026-08-22

@@ -1,4 +1,5 @@
-# ISSUE-2026-006 — hcl: comment injection repeatedly scans the full output
+# ISSUE-006 — hcl: comment injection repeatedly scans the full output
+Legacy-ID: 2026-006
 
 State: Investigating
 Authorized-Work: Not-Selected

@@ -1,4 +1,5 @@
-# ISSUE-2026-008 — node copy: child keys are copied before being replaced
+# ISSUE-008 — node copy: child keys are copied before being replaced
+Legacy-ID: 2026-008
 
 State: Investigating
 Authorized-Work: Not-Selected

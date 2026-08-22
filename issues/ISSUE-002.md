@@ -1,4 +1,5 @@
-# ISSUE-2026-002 — output: writeString forces a heap-escaping string conversion
+# ISSUE-002 — output: writeString forces a heap-escaping string conversion
+Legacy-ID: 2026-002
 
 State: Investigating
 Authorized-Work: Not-Selected
@@ -9,7 +10,7 @@ Root-Cause-Confidence: High
 Finding-Category: Performance
 Created: 2026-08-22
 Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2b13930118f7fc06fda60f75bf`
+Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`
 
 ## Root-Cause
 

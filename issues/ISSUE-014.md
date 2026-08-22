@@ -1,4 +1,5 @@
-# ISSUE-2026-014 — yaml: disabled header preprocessing retains the drained input
+# ISSUE-014 — yaml: disabled header preprocessing retains the drained input
+Legacy-ID: 2026-014
 
 State: Investigating
 Authorized-Work: Not-Selected

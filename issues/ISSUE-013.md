@@ -1,4 +1,5 @@
-# ISSUE-2026-013 — unique and group_by: SELF expressions use the full evaluator per child
+# ISSUE-013 — unique and group_by: SELF expressions use the full evaluator per child
+Legacy-ID: 2026-013
 
 State: Investigating
 Authorized-Work: Not-Selected

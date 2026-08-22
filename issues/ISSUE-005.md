@@ -1,4 +1,5 @@
-# ISSUE-2026-005 — output: split files are flushed but never closed
+# ISSUE-005 — output: split files are flushed but never closed
+Legacy-ID: 2026-005
 
 State: Investigating
 Authorized-Work: Not-Selected

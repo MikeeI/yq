@@ -1,4 +1,5 @@
-# ISSUE-2026-015 — sort: compare nodes retain unused variable contexts
+# ISSUE-015 — sort: compare nodes retain unused variable contexts
+Legacy-ID: 2026-015
 
 State: Investigating
 Authorized-Work: Not-Selected

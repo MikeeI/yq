@@ -1,4 +1,5 @@
-# ISSUE-2026-007 — hcl: template literals allocate one token per byte
+# ISSUE-007 — hcl: template literals allocate one token per byte
+Legacy-ID: 2026-007
 
 State: Investigating
 Authorized-Work: Not-Selected
