@@ -3,6 +3,8 @@ package yqlib
 import (
 	"io"
 	"os"
+	"path/filepath"
+	"runtime/debug"
 	"testing"
 
 	"github.com/mikefarah/yq/v4/test"
@@ -124,6 +126,7 @@ Some content
 	if err != nil {
 		panic(err)
 	}
+	defer fmHandler.CleanUp()
 
 	tempFilename := fmHandler.GetYamlFrontMatterFilename()
 
@@ -136,10 +139,11 @@ Some content
 	test.AssertResult(t, originalFilename, resolved)
 
 	// Read documents using the temp file, verify they get the original filename
-	reader, err := readStream(tempFilename)
+	reader, cleanup, err := readStream(tempFilename)
 	if err != nil {
 		panic(err)
 	}
+	defer cleanup()
 	decoder := NewYamlDecoder(ConfiguredYamlPreferences)
 	docs, err := readDocuments(reader, tempFilename, 0, decoder)
 	if err != nil {
@@ -241,6 +245,30 @@ yaml: doc
 	test.AssertResult(t, expectedContent, string(contentBytes))
 
 	fmHandler.CleanUp()
+}
+
+func TestFrontMatterHandlerClosesContentFile(t *testing.T) {
+	previousGCPercent := debug.SetGCPercent(-1)
+	defer debug.SetGCPercent(previousGCPercent)
+
+	filename := filepath.Join(t.TempDir(), "document.md")
+	err := os.WriteFile(filename, []byte("---\nname: test\n---\ncontent\n"), 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	before := countOpenFileDescriptors(t)
+	for range 40 {
+		handler := NewFrontMatterHandler(filename)
+		if err := handler.Split(); err != nil {
+			t.Fatal(err)
+		}
+		handler.CleanUp()
+	}
+	after := countOpenFileDescriptors(t)
+	if after > before {
+		t.Fatalf("front matter handler leaked file descriptors: before=%d after=%d", before, after)
+	}
 }
 
 func TestFrontMatterSplitWithArray(t *testing.T) {

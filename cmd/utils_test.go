@@ -526,6 +526,16 @@ func TestInitCommand(t *testing.T) {
 			expectArgs:       []string{tempFile.Name()},
 		},
 		{
+			name:          "front matter process with split expression",
+			args:          []string{tempFile.Name()},
+			writeInplace:  false,
+			frontMatter:   "process",
+			nullInput:     false,
+			splitFileExp:  ".a.b",
+			expectError:   true,
+			errorContains: "--front-matter=process cannot be used with --split-exp",
+		},
+		{
 			name:         "output to JSON",
 			args:         []string{tempFile.Name()},
 			writeInplace: false,

@@ -49,17 +49,20 @@ func (e *allAtOnceEvaluator) EvaluateFiles(expression string, filenames []string
 
 	var allDocuments = list.New()
 	for _, filename := range filenames {
-		reader, err := readStream(filename)
+		reader, cleanup, err := readStream(filename)
 		if err != nil {
 			return err
 		}
 
-		fileDocuments, err := readDocuments(reader, filename, fileIndex, decoder)
+		fileDocuments, err := func() (*list.List, error) {
+			defer cleanup()
+			return readDocuments(reader, filename, fileIndex, decoder)
+		}()
 		if err != nil {
 			return err
 		}
 		allDocuments.PushBackList(fileDocuments)
-		fileIndex = fileIndex + 1
+		fileIndex++
 	}
 
 	if allDocuments.Len() == 0 {
