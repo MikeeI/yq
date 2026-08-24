@@ -1,20 +1,21 @@
 # ISSUE-005 — output: split files are flushed but never closed
 Legacy-ID: 2026-005
 
-State: Implementing
-Authorized-Work: Not-Selected
-Publication-Target: Not-Selected
-External-Reference: Not published.
+State: Submitted
+Authorized-Work: Pull-Request-Implementation
+Publication-Target: Upstream-Pull-Request
+External-Reference: https://github.com/mikefarah/yq/pull/2838
 Contribution-Priority: High
 Root-Cause-Confidence: High
 Finding-Category: Reliability
 Created: 2026-08-22
-Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree fix
+Updated: 2026-08-24
+Source: `upstream/master@c14f446382944492701b16c1ddb48bb9dbe683e3`; submitted fix: `6274ced9`
 
 ## Root-Cause
 
-Root-Cause [S]: `multiPrintWriter.GetWriter` returns only a buffered writer, so callers can flush split files but cannot close the underlying `*os.File`.
+Root-Cause [S]: `multiPrintWriter.GetWriter` returns only a buffered writer.
+Callers can flush split files but cannot close the underlying `*os.File`.
 
 ## Reach-and-Impact
 
@@ -29,12 +30,12 @@ Impact [O]: A local reproduction with 300 results and `ulimit -n 128` failed wit
 
 ## Prior-Art
 
-Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-22.
-Gaps: No matching current upstream fix or duplicate was found in the reviewed sources.
+Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-24.
+Gaps: No matching upstream fix or duplicate was found in the reviewed sources.
 
-- Not published. — Distinct candidate; no external location.
+- https://github.com/mikefarah/yq/pull/2838 — Minimal split-writer ownership fix with FD regressions.
 
-Contribution fit: New issue after current upstream source and lifecycle review.
+Contribution fit: Submitted as a focused reliability fix with no public interface change.
 
 ## Proposed-Change
 
@@ -54,10 +55,10 @@ Make split-output ownership explicit and close each file after its buffered writ
 
 ## Publication-Blockers
 
-- A current upstream reproduction and exact output-parity evidence remain required before publication.
+- None; PR #2838 is submitted.
 
 ## Next-Action
 
-Summary: Run repository split-output gates
-Action: Reproduce the low-limit case and verify output parity through the full quality checks.
-Done-When: Descriptor counts stay stable and split output remains byte-identical.
+Summary: Monitor PR review and CI
+Action: Address maintainer feedback and any CI failure on the submitted branch.
+Done-When: The PR is merged, superseded, or closed with a recorded outcome.

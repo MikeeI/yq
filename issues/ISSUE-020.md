@@ -2,16 +2,16 @@
 
 Legacy-ID: 2026-020
 
-State: Implementing
-Authorized-Work: Not-Selected
-Publication-Target: Not-Selected
-External-Reference: Not published.
+State: Submitted
+Authorized-Work: Pull-Request-Implementation
+Publication-Target: Upstream-Pull-Request
+External-Reference: https://github.com/mikefarah/yq/pull/2839
 Contribution-Priority: High
 Root-Cause-Confidence: High
 Finding-Category: Reliability
 Created: 2026-08-22
-Updated: 2026-08-22
-Source: `origin/master@f6f75daf3ce2ce2b13930118f7fc06fda60f75bf`; working-tree fix
+Updated: 2026-08-24
+Source: `upstream/master@c14f446382944492701b16c1ddb48bb9dbe683e3`; submitted fix: `81a9b39b`
 
 ## Root-Cause
 
@@ -31,12 +31,12 @@ Impact [S]: Every successful or failed loader call can retain one file descripto
 
 ## Prior-Art
 
-Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-22.
-Gaps: A focused current upstream duplicate search and FD reproduction remain to be recorded.
+Coverage: issues(open+closed), PRs(open+closed+merged), discussions, releases; checked=2026-08-24.
+Gaps: No matching upstream issue, pull request, or source fix was found.
 
-- Not published. — No matching upstream issue was found during the current review.
+- https://github.com/mikefarah/yq/pull/2839 — Minimal loader ownership fix with success and error regressions.
 
-Contribution fit: A new upstream issue is appropriate only after deterministic FD reproduction.
+Contribution fit: Submitted as a focused reliability fix local to the function that opens the file.
 
 ## Proposed-Change
 
@@ -51,16 +51,15 @@ Close the opened file in `loadWithDecoder` on every success and error path.
 ## Verification
 
 - `loadWithDecoder` now defers closure immediately after opening its file.
-- GC-disabled repeated loader calls keep descriptor counts stable.
-- Decoder-error coverage exercises the stream evaluator boundary.
-- Existing loader scenarios cover output parity.
+- GC-disabled success and decoder-error regressions keep descriptor counts stable.
+- Existing loader scenarios cover output parity and multi-document behavior.
 
 ## Publication-Blockers
 
-- Current upstream duplicate status and deterministic resource-growth evidence remain incomplete.
+- None; PR #2839 is submitted.
 
 ## Next-Action
 
-Summary: Run repository loader gates
-Action: Verify multi-document output and full repository quality checks.
-Done-When: Success and error paths show stable descriptor counts with output parity.
+Summary: Monitor PR review and CI
+Action: Address maintainer feedback and any CI failure on the submitted branch.
+Done-When: The PR is merged, superseded, or closed with a recorded outcome.

@@ -22,7 +22,7 @@ Next finding ID: ISSUE-025
 | [ISSUE-001](issues/ISSUE-001.md) | evaluator: opened input files are not closed | Implementing | Not-Selected | Not-Selected | High | Run input cleanup regression and repository gates | https://github.com/mikefarah/yq/issues/2796 |
 | [ISSUE-002](issues/ISSUE-002.md) | output: writeString forces a heap-escaping string conversion | Implementing | Not-Selected | Not-Selected | Medium | Run output parity benchmark and repository gates | https://github.com/mikefarah/yq/issues/2807 |
 | [ISSUE-004](issues/ISSUE-004.md) | json: disabled debug logging still builds every scalar path | Implementing | Not-Selected | Not-Selected | Medium | Run focused and repository quality gates | Not published. |
-| [ISSUE-005](issues/ISSUE-005.md) | output: split files are flushed but never closed | Implementing | Not-Selected | Not-Selected | High | Run split closure regression and repository gates | Not published. |
+| [ISSUE-005](issues/ISSUE-005.md) | output: split files are flushed but never closed | Submitted | Pull-Request-Implementation | Upstream-Pull-Request | High | Monitor PR review and CI | https://github.com/mikefarah/yq/pull/2838 |
 | [ISSUE-006](issues/ISSUE-006.md) | hcl: comment injection repeatedly scans the full output | Investigating | Not-Selected | Not-Selected | High | Add scaling and output-parity guards | Not published. |
 | [ISSUE-007](issues/ISSUE-007.md) | hcl: template literals allocate one token per byte | Investigating | Not-Selected | Not-Selected | Medium | Benchmark HCL literals | Not published. |
 | [ISSUE-008](issues/ISSUE-008.md) | node copy: child keys are copied before being replaced | Investigating | Not-Selected | Not-Selected | Medium | Measure larger copies and metadata parity | Not published. |
@@ -37,7 +37,7 @@ Next finding ID: ISSUE-025
 | [ISSUE-017](issues/ISSUE-017.md) | expressions: interpolation reparses stable segments per candidate | Investigating | Not-Selected | Not-Selected | High | Resolve AST reuse | Not published. |
 | [ISSUE-018](issues/ISSUE-018.md) | regex operators: submatches and indices run the engine twice | Investigating | Not-Selected | Not-Selected | Medium | Verify regex parity | Not published. |
 | [ISSUE-019](issues/ISSUE-019.md) | contexts: apart loops copy variables into discarded results | Investigating | Not-Selected | Not-Selected | Medium | Verify apart context ownership | Not published. |
-| [ISSUE-020](issues/ISSUE-020.md) | loader: format-aware load files are not closed | Implementing | Not-Selected | Not-Selected | High | Run loader closure regression and repository gates | Not published. |
+| [ISSUE-020](issues/ISSUE-020.md) | loader: format-aware load files are not closed | Submitted | Pull-Request-Implementation | Upstream-Pull-Request | High | Monitor PR review and CI | https://github.com/mikefarah/yq/pull/2839 |
 | [ISSUE-021](issues/ISSUE-021.md) | toml: flat-key decoding rebuilds mappings through repeated traversals | Investigating | Not-Selected | Not-Selected | High | Verify TOML scaling and construction parity | Not published. |
 | [ISSUE-022](issues/ISSUE-022.md) | properties: flat-key decoding deep-assigns every entry | Investigating | Not-Selected | Not-Selected | Medium | Verify Properties scaling and construction parity | Not published. |
 | [ISSUE-023](issues/ISSUE-023.md) | xml: repeated sibling insertion scans existing name groups | Investigating | Not-Selected | Not-Selected | Medium | Verify XML scaling and child-group parity | Not published. |
